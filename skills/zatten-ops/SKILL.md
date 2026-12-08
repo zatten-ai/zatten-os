@@ -265,6 +265,8 @@ Modelos em `references/modelos.md`. Detalhes em
    `instructions.prompt_blocks`: mude os **blocos** (texto, `active`), nunca só o
    `system_prompt` — ele é a junção dos ativos e outro texto é recusado. Parte
    que liga e desliga (promoção, horário especial) vira bloco, não texto apagado.
+   Blocos `free: true` são o texto solto entre blocos (sempre ativos): mantenha-os
+   na ordem; `color` é só exibição.
 7. **Testar**, se mexeu no agente: `test_agent` com os casos combinados
    (`/trabalhar-com-ia/construir-o-agente-iterando`).
 8. **Registrar:** snapshot sem chaves em `operacao/snapshots/AAAA-MM-DD_HHMM_<assunto>.json`,
