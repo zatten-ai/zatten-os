@@ -90,6 +90,7 @@ Não mande essas variáveis em `properties`: a agenda é quem as cria e preenche
 ```json
 { "_zatten": { "template": "agenda.list" } }
 { "_zatten": { "template": "agenda.events" } }
+{ "_zatten": { "template": "agenda.hours" } }
 { "_zatten": { "template": "agenda.create" } }
 { "_zatten": { "template": "agenda.update" } }
 { "_zatten": { "template": "agenda.delete" } }
@@ -98,8 +99,13 @@ Não mande essas variáveis em `properties`: a agenda é quem as cria e preenche
 Junte uma `skill` de agendamento com o roteiro: ver se já existe algo marcado, escolher a
 agenda, oferecer 2 ou 3 horários que vieram da consulta, confirmar dia e hora, marcar, e
 só dizer que marcou com `ok: true`. No painel, o pacote **Agendamento completo** traz as
-cinco ações e essa skill prontas.
+seis ações e essa skill prontas.
 
+- `agenda.hours` diz se cada agenda está aberta ou fechada **agora** e quando abre, pelos
+  `days` e `blocked_dates`. Lotada = aberta; dia bloqueado = fechada. Na skill, peça para
+  separar por agenda ("exames só até 12h, visitas até 18h") em vez de "está fechado".
+- Agente que já tinha as ações da agenda não ganha `agenda.hours` sozinho: mande a ação e
+  o trecho da skill no bloco `langchain`.
 - O lead pode ter **um agendamento futuro por agenda**. Para mudar, `agenda.update`.
 - `test_agent` marca **de verdade** (regra 15): peça para apagar o evento de teste no painel.
 - Não some com `schedule.add` para lembrar do evento: o lead receberia dois avisos.
